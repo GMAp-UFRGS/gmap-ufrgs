@@ -38,6 +38,7 @@ brazil
 confidencial
 preliminar
 sans
+logoazul
 pretextualautomatico
 pretextualmanual
 semsiglas
@@ -88,6 +89,8 @@ espaco=##L
 \logoesquerda{imagefile}
 \logodireita{imagefile}
 \logotopoesquerda{imagefile}
+\logogmapazul
+\logogmappreto
 
 # Capa, folha de controle e carta
 \imprimircapa

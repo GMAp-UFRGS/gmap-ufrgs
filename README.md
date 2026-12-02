@@ -35,6 +35,7 @@ Files
 Only in the Git repository (not distributed on CTAN):
 - `fig/logo-example-01.pdf`, `fig/logo-example-02.pdf`  UFRGS and GMAp logos,
   used by default on the cover and header (see "Logos")
+- `fig/logo-example-03.pdf`  blue GMAp logo (class option `logoazul`)
 - `install.ps1`, `install.sh`  install the class and the logos into TEXMFHOME
 - `texstudio/*.cwl`  TeXstudio completion files, installed by the scripts above
 - `ctan/`  scripts that build the CTAN archive and the Overleaf template
@@ -111,7 +112,7 @@ From a TeX distribution: install the package `gmap-ufrgs` with `tlmgr` or the
 MiKTeX console. Manually: copy the `.cls` and `.sty` files to
 `TEXMFHOME/tex/latex/gmap-ufrgs/` (and refresh the file-name database), or put
 them in the folder of your main `.tex` file. GMAp/UFRGS documents also need
-the two logo files (see "Logos").
+the logo files (see "Logos").
 
 From the Git repository: run `install.ps1` (Windows) or `install.sh`
 (Linux/macOS); they install the class together with the logos and, if
@@ -136,8 +137,10 @@ Quick start
 
 Logos
 -----
-`logo-example-01.pdf` and `logo-example-02.pdf` are not part of the
-CTAN/TeX Live package. They are available in the `fig/` folder of the Git
+`logo-example-01.pdf` (UFRGS), `logo-example-02.pdf` (GMAp, black, the
+default) and `logo-example-03.pdf` (GMAp, blue) are not part of the
+CTAN/TeX Live package. To use the blue GMAp logo, pass the class option
+`logoazul` (or write `\logogmapazul` in the preamble). They are available in the `fig/` folder of the Git
 repository (https://github.com/GMAp-UFRGS/gmap-ufrgs), are installed by
 `install.ps1`/`install.sh` and are included in the GMAp Overleaf template.
 

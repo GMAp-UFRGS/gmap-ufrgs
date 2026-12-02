@@ -56,6 +56,9 @@
 \DeclareOption{confidencial}{\gmap@conftrue}
 \DeclareOption{preliminar}{\gmap@prelimtrue}
 \DeclareOption{sans}{\gmap@sanstrue}
+% Logo do GMAp em azul (logo-example-03) no lugar do preto (logo-example-02)
+\newif\ifgmap@logoazul   \gmap@logoazulfalse
+\DeclareOption{logoazul}{\gmap@logoazultrue}
 % Elementos pre-textuais automaticos (capa, sumario, listas) no
 % \begin{document}: padrao no perfil classico, opcional no abnt
 \newcommand\gmap@autoopt{}
@@ -186,6 +189,9 @@
 \ifgmap@classico
   \RequirePackage[num,abnt-etal-cite=2,abnt-etal-list=2]{abntex2cite}
   \citebrackets[]% citacao [1], como no formato anterior
+  % rotulo da lista de referencias tambem entre colchetes: [1]
+  \patchcmd{\@biblabel}{\citenumstyle #1}{\citenumstyle [#1]}{}%
+    {\ClassWarning{gmap-ufrgs}{Nao foi possivel por colchetes nos rotulos das referencias}}
   % \fonte sem o negrito das legendas
   \pretocmd{\fonte}{\captionnamefont{\footnotesize}\captiontitlefont{\footnotesize}}{}{}
 \else
@@ -321,6 +327,11 @@
 \newcommand\logoesquerda[1]{\gdef\gmap@logoesq{#1}}
 \newcommand\logodireita[1]{\gdef\gmap@logodir{#1}}
 \newcommand\logotopoesquerda[1]{\gdef\gmap@logotopoesq{#1}}
+% Logo do GMAp: preto (padrao) ou azul; a opcao de classe logoazul
+% equivale a \logogmapazul no preambulo
+\newcommand\logogmappreto{\logodireita{logo-example-02.pdf}}
+\newcommand\logogmapazul{\logodireita{logo-example-03.pdf}}
+\ifgmap@logoazul\logogmapazul\fi
 
 % Imprime logo se existir (na pasta do documento, em fig/ ou figuras/, ou
 % instalado); senao avisa uma vez e deixa espaco vazio
@@ -412,13 +423,29 @@
 % Alturas dos logos no cabecalho (cabem na altura do cabecalho, 48pt).
 % As letras "UFRGS" ocupam 39% da altura do logo da UFRGS e as maiusculas
 % do GMAp 74% do logo do GMAp: com 1,5 cm e 0,8 cm as letras dos dois
-% ficam da mesma altura. O GMAp desce 23% da sua altura (a perna do "p")
-% para que as letras dos dois logos fiquem na mesma linha de base.
+% ficariam da mesma altura; o GMAp usa 1,05 cm (~30% maior) para ter mais
+% destaque. O GMAp desce 23% da sua altura (a perna do "p") para que as
+% letras dos dois logos fiquem na mesma linha de base.
 \newlength{\gmap@logoaltesq}\setlength{\gmap@logoaltesq}{1.5cm}
-\newlength{\gmap@logoaltdir}\setlength{\gmap@logoaltdir}{0.8cm}
-\newcommand\gmap@logodireito{%
-  \raisebox{-0.23\gmap@logoaltdir}%
+\newlength{\gmap@logoaltdir}\setlength{\gmap@logoaltdir}{1.05cm}
+\newcommand\gmap@logodireito{% a perna do "p" nao conta na altura do cabecalho
+  \raisebox{-0.23\gmap@logoaltdir}[0.77\gmap@logoaltdir][0pt]%
     {\gmap@logo{\gmap@logodir}{height=\gmap@logoaltdir}}}
+% Na capa os dois logos sao 35% maiores. Os dois descem o que o da UFRGS
+% cresceu (~0,5 cm, o \headsep e o topo vazio da capa): o topo fica onde
+% estava e as letras continuam na mesma linha de base. A parte que desce
+% abaixo da linha de base e declarada com profundidade zero, para o
+% memoir nao reclamar de cabecalho maior que \headheight.
+\newcommand\gmap@logocapafator{1.35}
+\newlength{\gmap@logocapadesce}
+\setlength{\gmap@logocapadesce}{\dimexpr\gmap@logocapafator\gmap@logoaltesq-\gmap@logoaltesq\relax}
+\newcommand\gmap@logocapaesq{%
+  \raisebox{-\gmap@logocapadesce}[\gmap@logoaltesq][0pt]%
+    {\gmap@logo{\gmap@logoesq}{height=\gmap@logocapafator\gmap@logoaltesq}}}
+\newcommand\gmap@logocapadir{%
+  \raisebox{\dimexpr-0.23\dimexpr\gmap@logocapafator\gmap@logoaltdir\relax-\gmap@logocapadesce\relax}%
+    [\gmap@logoaltesq][0pt]%
+    {\gmap@logo{\gmap@logodir}{height=\gmap@logocapafator\gmap@logoaltdir}}}
 
 \makepagestyle{gmap}
 \makeoddhead{gmap}%
@@ -435,11 +462,11 @@
 % para a pagina seguinte, por maior que seja a equipe)
 \makepagestyle{gmapcapa}
 \makeoddhead{gmapcapa}%
-  {\gmap@logo{\gmap@logoesq}{height=\gmap@logoaltesq}}{}%
-  {\gmap@logodireito}
+  {\gmap@logocapaesq}{}%
+  {\gmap@logocapadir}
 \makeoddfoot{gmapcapa}{}%
   {\parbox[b]{\textwidth}{\centering\sffamily\footnotesize\color{gray}%
-     \gmap@instname\\ \gmap@univname\\ {\scriptsize\gmap@enderecoinst}}}{}
+     \gmap@instname\\ \gmap@univname}}{}
 
 % Texto do rodape: \rodapeprojeto; no perfil classico, se nao for dado,
 % usa o nome do projeto em maiusculas (nada fica escrito na classe)

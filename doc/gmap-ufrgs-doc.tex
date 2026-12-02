@@ -88,6 +88,7 @@ english & textos fixos em inglês (idioma ativo no início do documento).\\
 confidencial & imprime o aviso de confidencialidade na folha de controle.\\
 preliminar & marca \textit{PRELIMINAR} no cabeçalho e no rodapé.\\
 sans & fonte sem serifa como padrão.\\
+logoazul & logo do GMAp em azul (\texttt{logo-example-03.pdf}) no lugar do preto; o mesmo que \cs{logogmapazul}.\\
 abnt & (padrão) perfil ABNT: margens 3/2\,cm, espaço 1,5, citação autor-data, legenda acima da figura (\texttt{Figura 1: Texto}).\\
 classico & perfil do formato anterior do GMAp: Latin Modern Sans no documento inteiro, margens laterais de 2\,cm, espaço simples, citação numérica \texttt{[1]}, legenda abaixo da figura (\textbf{Figura 1:} em negrito), capa com revisão, data \texttt{dd/mm/aaaa}, rodapé com o nome do projeto e elementos pré-textuais automáticos (Seção~\ref{sec:auto}). Não use \texttt{resumo}/\texttt{abstract}. (O nome antigo, \texttt{petrobras}, continua aceito.)\\
 pretextualautomatico & capa, sumário e listas saem sozinhos no \cs{begin\{document\}} (padrão no perfil \texttt{classico}; Seção~\ref{sec:auto}).\\
@@ -119,6 +120,7 @@ Vêm do \pkg{abntex2}: \cs{titulo}, \cs{autor}, \cs{data}, \cs{local},
 \textbackslash gmapendereco\{texto\} & endereço no rodapé da capa (padrão: sede do GMAp).\\
 \textbackslash destinatario\{texto\}, \textbackslash aoscuidados\{texto\}, \textbackslash assunto\{texto\} & dados da carta.\\
 \textbackslash logoesquerda\{arq\}, \textbackslash logodireita\{arq\}, \textbackslash logotopoesquerda\{arq\} & trocam os logos da capa e do cabeçalho.\\
+\textbackslash logogmapazul, \textbackslash logogmappreto & logo do GMAp em azul ou preto (padrão).\\
 \bottomrule
 \end{longtable}
 
@@ -426,8 +428,10 @@ Ambientes \texttt{listalfa} (\textit{(a), (b)\ldots}), \texttt{listtraco}
 
 \section{Logos e licença}\label{sec:logos}
 Todos os arquivos são distribuídos sob a LPPL 1.3c ou posterior.
-Os logos \texttt{logo-example-01.pdf} (capa e cabeçalho) e
-\texttt{logo-example-02.pdf} não fazem parte do pacote do CTAN/\TeX{} Live:
+Os logos \texttt{logo-example-01.pdf} (UFRGS),
+\texttt{logo-example-02.pdf} (GMAp, preto, o padrão) e
+\texttt{logo-example-03.pdf} (GMAp, azul: opção \texttt{logoazul} ou
+\cs{logogmapazul} no preâmbulo) não fazem parte do pacote do CTAN/\TeX{} Live:
 \begin{itemize}
   \item estão na pasta \texttt{fig/} do repositório
     (\url{https://github.com/GMAp-UFRGS/gmap-ufrgs}), são instalados pelo
