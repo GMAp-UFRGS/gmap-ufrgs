@@ -19,7 +19,7 @@
 %% <capacete> = HC1, HC2 ou HC3 (ou so 1, 2, 3). A altura sai da tabela abaixo.
 %%
 %% Exemplos:
-%%   \Abaco{30}{HC2}       -> figuras/abcs/BSN300_30 HC636 T=0 e=4.0.pdf, ...
+%%   \Abaco{30}{HC2}       -> figuras/abcs/BSN300_30_HC=636.25mm_T=0dg_e=4.0mm.pdf, ...
 %%                            "capacete HC2 (636,25 mm)"
 %%   \RazaoCarga{30}{HC1}  -> figuras/plots_UPcap/razao_cargas_BSN300-30_HC1.pdf
 %%
@@ -37,11 +37,12 @@
 %---------------------------------------------------------------------
 \newcommand\pastaabacos{figuras/abcs}
 \newcommand\pastarazaocargas{figuras/plots_UPcap}
-% espessuras dos abacos, como aparecem no nome do arquivo (e=4.0)
+% espessuras dos abacos, como aparecem no nome do arquivo (e=4.0mm)
 \newcommand\espessurasabaco{4.0, 9.0, 13.0}
 
-% Altura real [mm] do capacete HCn para cada <modelo>/<n> (sai na legenda:
-% 636,25 mm). Combinacao fora da tabela = erro.
+% Altura real [mm] do capacete HCn para cada <modelo>/<n>: sai na legenda
+% (636,25 mm) e no nome dos arquivos dos abacos, escrita como esta aqui
+% (HC=636.25mm, HC=360mm). Combinacao fora da tabela = erro.
 %   Diametro   HC1   HC2      HC3
 %   18         360   680      650
 %   22         360   680      640
@@ -50,11 +51,6 @@
   18/1=360, 18/2=680,    18/3=650,
   22/1=360, 22/2=680,    22/3=640,
   30/1=360, 30/2=636.25, 30/3=576.25}
-% Altura como aparece no nome dos arquivos dos abacos (HC636, sem decimais)
-\definirmapa{alturaarquivo}{
-  18/1=360, 18/2=680, 18/3=650,
-  22/1=360, 22/2=680, 22/3=640,
-  30/1=360, 30/2=636, 30/3=576}
 
 \ExplSyntaxOn
 % numero com 2 decimais e virgula no texto:
@@ -69,8 +65,6 @@
 
 % altura do capacete: \bsn@altura{<modelo>}{<n>} (expansivel)
 \cs_new:Npn \bsn@altura #1#2 { \mapa { alturacapacete } { #1 / #2 } }
-% altura no nome do arquivo: \bsn@alturaarq{<modelo>}{<n>} (expansivel)
-\cs_new:Npn \bsn@alturaarq #1#2 { \mapa { alturaarquivo } { #1 / #2 } }
 
 % "HC2", "hc2" ou "2" -> 2
 \tl_new:N \l__bsn_hc_tl
@@ -88,7 +82,7 @@
 \cs_new_protected:Npn \__bsn_abaco:nnn #1#2#3
   {
     \serieFiguras*[rotulo=fig:abaco_#2_HC#3, porpagina={#1}, decimal=., escala=1]
-      { \pastaabacos/BSN300_#2~HC\bsn@alturaarq{#2}{#3}~T=0~e=##1.pdf }
+      { \pastaabacos/BSN300_#2_HC=\bsn@altura{#2}{#3}mm_T=0dg_e=##1mm.pdf }
       { \espessurasabaco }
       { Espessura~de~\bsn@dec{##1} \nobreakspace mm. }
       {
@@ -256,5 +250,15 @@
 %---------------------------------------------------------------------
 \NewDocumentCommand \bsn { m }
   { \mbox{BSN300-#1} }
+% Em \titulo, \chapter, \section..., o titulo e os marcadores do PDF
+% (hyperref) recebem o texto puro, sem o aviso "Token not allowed in a PDF
+% string". Ja agora (a classe carrega o hyperref e usa o \titulo no
+% \AtBeginDocument) ou, se o hyperref vier depois, no \begin{document}.
+\newcommand\bsn@pdfstring{\pdfstringdefDisableCommands{\def\bsn##1{BSN300-##1}}}
+\ifdefined\pdfstringdefDisableCommands
+  \bsn@pdfstring
+\else
+  \AtBeginDocument{\ifdefined\pdfstringdefDisableCommands\bsn@pdfstring\fi}
+\fi
 
 \endinput
